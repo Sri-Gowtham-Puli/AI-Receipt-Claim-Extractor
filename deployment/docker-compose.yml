@@ -1,0 +1,23 @@
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: ../deployment/Dockerfile.backend
+    ports:
+      - "8000:8000"
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
+      DATABASE_URL: sqlite:////data/receipts.db
+      UPLOAD_DIR: /data/uploads
+      REPORTS_DIR: /data/generated_reports
+      CHROMA_PERSIST_DIR: /data/chroma_db
+      FAISS_PERSIST_DIR: /data/faiss_index
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-all-MiniLM-L6-v2}
+    volumes:
+      - claimflow_data:/data
+
+volumes:
+  claimflow_data:

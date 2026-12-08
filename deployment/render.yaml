@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: receipt-claim-extractor-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -c gunicorn.conf.py app.main:app
+    disk:
+      name: claimflow-persistent-storage
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////var/data/receipts.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: REPORTS_DIR
+        value: /var/data/generated_reports
+      - key: CHROMA_PERSIST_DIR
+        value: /var/data/chroma_db
+      - key: FAISS_PERSIST_DIR
+        value: /var/data/faiss_index
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: EMBEDDING_MODEL
+        value: all-MiniLM-L6-v2
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
